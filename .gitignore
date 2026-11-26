@@ -37,3 +37,4 @@ Thumbs.db
 # Local Claude settings
 .claude/settings.local.json
 data/llm_cutoffs.json
+*.zip

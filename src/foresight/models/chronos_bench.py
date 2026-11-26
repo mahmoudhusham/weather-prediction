@@ -8,6 +8,8 @@ Benchmark only: it is never deployed as a champion (serving would need torch).
 
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -15,7 +17,8 @@ from foresight.models.common import QCOLS, QUANTILES, SeriesData, clip_to_bounds
 
 MODEL_ID = "amazon/chronos-2"
 CONTEXT = 512
-BATCH = 64
+BATCH = int(os.environ.get("FORESIGHT_CHRONOS_BATCH", "64"))
+DEVICE = os.environ.get("FORESIGHT_CHRONOS_DEVICE", "cpu")  # "cuda" on a GPU (e.g. Colab)
 # Evaluate Chronos on every 3rd backtest origin (every 9 days) to keep CPU time reasonable;
 # comparison tables are then computed on that common subset.
 ORIGIN_SUBSAMPLE = 3
@@ -30,7 +33,7 @@ def _pipeline():
         from chronos import Chronos2Pipeline
 
         torch.manual_seed(42)
-        _PIPE = Chronos2Pipeline.from_pretrained(MODEL_ID, device_map="cpu")
+        _PIPE = Chronos2Pipeline.from_pretrained(MODEL_ID, device_map=DEVICE)
     return _PIPE
 
 
