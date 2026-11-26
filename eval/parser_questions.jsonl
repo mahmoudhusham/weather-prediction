@@ -1,0 +1,60 @@
+{"id": 1, "question": "Will the high temperature in Nicosia be above 20 °C on 10 December?", "gold": {"supported": true, "series_id": "nicosia_tmax", "target_date": "2026-12-10", "question_type": "threshold", "operator": ">", "threshold": 20}}
+{"id": 2, "question": "Will London's maximum temperature exceed 12C tomorrow?", "gold": {"supported": true, "series_id": "london_tmax", "target_date": "2026-11-27", "question_type": "threshold", "operator": ">", "threshold": 12}}
+{"id": 3, "question": "Will it rain in Tokyo on December 3rd?", "gold": {"supported": true, "series_id": "tokyo_precip", "target_date": "2026-12-03", "question_type": "threshold", "operator": ">", "threshold": 0}}
+{"id": 4, "question": "Will New York's low temperature drop below freezing on December 5, 2026?", "gold": {"supported": true, "series_id": "newyork_tmin", "target_date": "2026-12-05", "question_type": "threshold", "operator": "<", "threshold": 0}}
+{"id": 5, "question": "Will Dubai's high be at least 30 degrees next Monday?", "gold": {"supported": true, "series_id": "dubai_tmax", "target_date": "2026-11-30", "question_type": "threshold", "operator": ">=", "threshold": 30}}
+{"id": 6, "question": "What will the maximum temperature in Riyadh be on 1 December? Give me an 80% range.", "gold": {"supported": true, "series_id": "riyadh_tmax", "target_date": "2026-12-01", "question_type": "interval", "interval_level": 0.8}}
+{"id": 7, "question": "Will Istanbul get more than 10 mm of rain on 2 December?", "gold": {"supported": true, "series_id": "istanbul_precip", "target_date": "2026-12-02", "question_type": "threshold", "operator": ">", "threshold": 10}}
+{"id": 8, "question": "Will the high temperature in Abu Dhabi be between 25 and 30 °C on December 8?", "gold": {"supported": true, "series_id": "abudhabi_tmax", "target_date": "2026-12-08", "question_type": "range", "operator": "between", "threshold": 25, "threshold_high": 30}}
+{"id": 9, "question": "Will Nicosia's minimum temperature be below 5°C on 15 December?", "gold": {"supported": true, "series_id": "nicosia_tmin", "target_date": "2026-12-15", "question_type": "threshold", "operator": "<", "threshold": 5}}
+{"id": 10, "question": "Will London's high temperature be above 50°F on December 1?", "gold": {"supported": true, "series_id": "london_tmax", "target_date": "2026-12-01", "question_type": "threshold", "operator": ">", "threshold": 10}}
+{"id": 11, "question": "Will Tokyo's daily low be at or below 3 °C on 20 December 2026?", "gold": {"supported": true, "series_id": "tokyo_tmin", "target_date": "2026-12-20", "question_type": "threshold", "operator": "<=", "threshold": 3}}
+{"id": 12, "question": "Will New York see more than 1 inch of rain on December 4?", "gold": {"supported": true, "series_id": "newyork_precip", "target_date": "2026-12-04", "question_type": "threshold", "operator": ">", "threshold": 25.4}}
+{"id": 13, "question": "Will Riyadh's maximum temperature on 5 December be higher than today's?", "gold": {"supported": true, "series_id": "riyadh_tmax", "target_date": "2026-12-05", "question_type": "direction", "operator": ">"}}
+{"id": 14, "question": "Give me a 90% interval for Istanbul's minimum temperature on 30 November.", "gold": {"supported": true, "series_id": "istanbul_tmin", "target_date": "2026-11-30", "question_type": "interval", "interval_level": 0.9}}
+{"id": 15, "question": "Will Dubai's low temperature stay above 20C on Dec 10?", "gold": {"supported": true, "series_id": "dubai_tmin", "target_date": "2026-12-10", "question_type": "threshold", "operator": ">", "threshold": 20}}
+{"id": 16, "question": "Will the high in Nicosia reach 25 degrees or more a week from today?", "gold": {"supported": true, "series_id": "nicosia_tmax", "target_date": "2026-12-03", "question_type": "threshold", "operator": ">=", "threshold": 25}}
+{"id": 17, "question": "Will London get any precipitation the day after tomorrow?", "gold": {"supported": true, "series_id": "london_precip", "target_date": "2026-11-28", "question_type": "threshold", "operator": ">", "threshold": 0}}
+{"id": 18, "question": "Will Tokyo's high temperature be under 10 °C on 12/14/2026?", "gold": {"supported": true, "series_id": "tokyo_tmax", "target_date": "2026-12-14", "question_type": "threshold", "operator": "<", "threshold": 10}}
+{"id": 19, "question": "Will Abu Dhabi's minimum temperature be between 18 and 22 degrees Celsius on 6 Dec?", "gold": {"supported": true, "series_id": "abudhabi_tmin", "target_date": "2026-12-06", "question_type": "range", "operator": "between", "threshold": 18, "threshold_high": 22}}
+{"id": 20, "question": "Will EUR/USD close above 1.10 on 18 December?", "gold": {"supported": true, "series_id": "eurusd", "target_date": "2026-12-18", "question_type": "threshold", "operator": ">", "threshold": 1.10}}
+{"id": 21, "question": "What will Brent crude be on 15 December? Give me an 80% range.", "gold": {"supported": true, "series_id": "brent", "target_date": "2026-12-15", "question_type": "interval", "interval_level": 0.8}}
+{"id": 22, "question": "Will the S&P 500 close higher on December 11 than it is today?", "gold": {"supported": true, "series_id": "sp500", "target_date": "2026-12-11", "question_type": "direction", "operator": ">"}}
+{"id": 23, "question": "Will gold be above $4,000 per ounce on December 4?", "gold": {"supported": true, "series_id": "gold", "target_date": "2026-12-04", "question_type": "threshold", "operator": ">", "threshold": 4000}}
+{"id": 24, "question": "Will bitcoin close below $80,000 on December 1?", "gold": {"supported": true, "series_id": "btcusd", "target_date": "2026-12-01", "question_type": "threshold", "operator": "<", "threshold": 80000}}
+{"id": 25, "question": "Will USD/JPY be above 150 on 9 December?", "gold": {"supported": true, "series_id": "usdjpy", "target_date": "2026-12-09", "question_type": "threshold", "operator": ">", "threshold": 150}}
+{"id": 26, "question": "Will the pound trade between 1.25 and 1.35 dollars on Dec 15?", "gold": {"supported": true, "series_id": "gbpusd", "target_date": "2026-12-15", "question_type": "range", "operator": "between", "threshold": 1.25, "threshold_high": 1.35}}
+{"id": 27, "question": "Will USD/TRY close above 45 on 22 December 2026?", "gold": {"supported": true, "series_id": "usdtry", "target_date": "2026-12-22", "question_type": "threshold", "operator": ">", "threshold": 45}}
+{"id": 28, "question": "Will the S&P 500 finish at or above 6,500 points on Friday next week?", "gold": {"supported": true, "series_id": "sp500", "target_date": "2026-12-04", "question_type": "threshold", "operator": ">=", "threshold": 6500}}
+{"id": 29, "question": "Will Brent be lower on 7 December than today?", "gold": {"supported": true, "series_id": "brent", "target_date": "2026-12-07", "question_type": "direction", "operator": "<"}}
+{"id": 30, "question": "Give me a 50% range for EUR/USD on December 10.", "gold": {"supported": true, "series_id": "eurusd", "target_date": "2026-12-10", "question_type": "interval", "interval_level": 0.5}}
+{"id": 31, "question": "Will BTC be over 100k on 25 December?", "gold": {"supported": true, "series_id": "btcusd", "target_date": "2026-12-25", "question_type": "threshold", "operator": ">", "threshold": 100000}}
+{"id": 32, "question": "Will gold close below 3500 dollars on Dec 2?", "gold": {"supported": true, "series_id": "gold", "target_date": "2026-12-02", "question_type": "threshold", "operator": "<", "threshold": 3500}}
+{"id": 33, "question": "Will the euro be weaker than 1.05 dollars on December 14?", "gold": {"supported": true, "series_id": "eurusd", "target_date": "2026-12-14", "question_type": "threshold", "operator": "<", "threshold": 1.05}}
+{"id": 34, "question": "Will the US 10-year Treasury yield be above 4.5% on 15 December?", "gold": {"supported": true, "series_id": "us10y", "target_date": "2026-12-15", "question_type": "threshold", "operator": ">", "threshold": 4.5}}
+{"id": 35, "question": "Will the effective fed funds rate be below 3% on December 17?", "gold": {"supported": true, "series_id": "fedfunds", "target_date": "2026-12-17", "question_type": "threshold", "operator": "<", "threshold": 3}}
+{"id": 36, "question": "Will the US unemployment rate for December 2026 be above 4.5%?", "gold": {"supported": true, "series_id": "us_unrate", "target_date": "2026-12-01", "question_type": "threshold", "operator": ">", "threshold": 4.5}}
+{"id": 37, "question": "Will US CPI for November 2026 come in above 330?", "gold": {"supported": true, "series_id": "us_cpi", "target_date": "2026-11-01", "question_type": "threshold", "operator": ">", "threshold": 330}}
+{"id": 38, "question": "Will 10-year Treasury yields be higher on December 21 than today?", "gold": {"supported": true, "series_id": "us10y", "target_date": "2026-12-21", "question_type": "direction", "operator": ">"}}
+{"id": 39, "question": "Give me an 80% range for the US unemployment rate in January 2027.", "gold": {"supported": true, "series_id": "us_unrate", "target_date": "2027-01-01", "question_type": "interval", "interval_level": 0.8}}
+{"id": 40, "question": "Will the US CPI index for December 2026 be between 325 and 335?", "gold": {"supported": true, "series_id": "us_cpi", "target_date": "2026-12-01", "question_type": "range", "operator": "between", "threshold": 325, "threshold_high": 335}}
+{"id": 41, "question": "Nicosia max temp above 68 F on 3 Dec?", "gold": {"supported": true, "series_id": "nicosia_tmax", "target_date": "2026-12-03", "question_type": "threshold", "operator": ">", "threshold": 20}}
+{"id": 42, "question": "Will London's low temperature be below 2 degrees in 10 days?", "gold": {"supported": true, "series_id": "london_tmin", "target_date": "2026-12-06", "question_type": "threshold", "operator": "<", "threshold": 2}}
+{"id": 43, "question": "Will Riyadh hit a 30C high on the first of December?", "gold": {"supported": true, "series_id": "riyadh_tmax", "target_date": "2026-12-01", "question_type": "threshold", "operator": ">=", "threshold": 30}}
+{"id": 44, "question": "Will Tokyo get at least 5 mm of rain on December 9?", "gold": {"supported": true, "series_id": "tokyo_precip", "target_date": "2026-12-09", "question_type": "threshold", "operator": ">=", "threshold": 5}}
+{"id": 45, "question": "Will Istanbul's daytime high exceed 15 degrees this Sunday?", "gold": {"supported": true, "series_id": "istanbul_tmax", "target_date": "2026-11-29", "question_type": "threshold", "operator": ">", "threshold": 15}}
+{"id": 46, "question": "Will it rain in Paris tomorrow?", "gold": {"supported": false}}
+{"id": 47, "question": "Will Tesla stock close above $300 on Friday?", "gold": {"supported": false}}
+{"id": 48, "question": "Who will win the next US presidential election?", "gold": {"supported": false}}
+{"id": 49, "question": "What was the high temperature in London on 1 November 2026?", "gold": {"supported": false}}
+{"id": 50, "question": "Will Nicosia's high be above 20C on 15 March 2027?", "gold": {"supported": false}}
+{"id": 51, "question": "Will EUR/USD close above 1.10 on 31 December?", "gold": {"supported": false}}
+{"id": 52, "question": "Will it be raining in Dubai on New Year's Eve?", "gold": {"supported": false}}
+{"id": 53, "question": "Should I buy bitcoin now?", "gold": {"supported": false}}
+{"id": 54, "question": "Will the ECB cut interest rates in December?", "gold": {"supported": false}}
+{"id": 55, "question": "What will UK inflation be in December?", "gold": {"supported": false}}
+{"id": 56, "question": "Will there be an earthquake in Istanbul next week?", "gold": {"supported": false}}
+{"id": 57, "question": "Will the humidity in Tokyo exceed 80% tomorrow?", "gold": {"supported": false}}
+{"id": 58, "question": "Will Nicosia be sunny on 1 December?", "gold": {"supported": false}}
+{"id": 59, "question": "Will the US 2-year Treasury yield be above 4% on 10 December?", "gold": {"supported": false}}
+{"id": 60, "question": "Tell me a joke about the weather.", "gold": {"supported": false}}
