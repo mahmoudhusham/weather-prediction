@@ -91,9 +91,25 @@ def train() -> None:
 
 
 @app.command()
-def backtest() -> None:
-    """Run rolling-origin backtests for baselines and models."""
-    _not_implemented("backtest", 2)
+def backtest(
+    models: str = typer.Option("naive,snaive,climatology", help="Comma-separated model names."),
+    domain: str = typer.Option(None, "--domain", "-d", help="Only this domain."),
+    test_start: str = typer.Option("2024-01-01", help="First forecast origin of the test period."),
+    origin_step: int = typer.Option(3, help="Days between forecast origins (daily series)."),
+) -> None:
+    """Run a rolling-origin backtest and log metrics + prediction tables to MLflow."""
+    from datetime import date
+
+    from foresight.eval.runner import run_backtest
+
+    run_backtest(
+        models=[m.strip() for m in models.split(",") if m.strip()],
+        domain=domain,
+        test_start=date.fromisoformat(test_start),
+        origin_step=origin_step,
+        echo=typer.echo,
+        print_table=_print_table,
+    )
 
 
 @app.command()

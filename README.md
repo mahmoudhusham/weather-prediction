@@ -16,7 +16,7 @@ above 20 °C on 10 December?") and get a calibrated probability.
 |---|---|---|
 | 0 | Scaffold: uv project, CLI skeleton, lint, tests, CI | done |
 | 1 | Data ingestion (Open-Meteo, FRED, yfinance) | done |
-| 2 | Backtest harness + baselines | not started |
+| 2 | Backtest harness + baselines | done |
 | 3 | LightGBM quantile model, conformal calibration, Chronos-2 benchmark | not started |
 | 4 | Event layer (quantiles → probabilities, Brier, reliability) | not started |
 | 5 | LLM layer (parser, bounded adjuster, explainer) | not started |

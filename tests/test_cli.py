@@ -8,13 +8,13 @@ from foresight.cli import app
 
 runner = CliRunner()
 
-COMMANDS = ["train", "backtest", "ask", "predict-batch", "resolve", "report"]
+COMMANDS = ["train", "ask", "predict-batch", "resolve", "report"]
 
 
 def test_help_lists_all_commands():
     result = runner.invoke(app, ["--help"])
     assert result.exit_code == 0
-    for command in [*COMMANDS, "ingest", "quality"]:
+    for command in [*COMMANDS, "ingest", "quality", "backtest"]:
         assert command in result.output
 
 

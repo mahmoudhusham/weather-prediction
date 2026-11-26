@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     fred_api_key: SecretStr | None = Field(default=None, description="Free FRED API key.")
     ollama_host: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:4b"
-    mlflow_tracking_uri: str = "file:./mlruns"
+    mlflow_tracking_uri: str = "sqlite:///mlflow.db"
     foresight_data_dir: Path = Path("data")
     random_seed: int = 42
 
