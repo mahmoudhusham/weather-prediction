@@ -300,3 +300,46 @@ def test_parser_eval_file_is_well_formed():
         if i["gold"]["supported"]:
             assert i["gold"]["series_id"] in CAT
     assert SimpleNamespace  # keep import used
+
+
+def test_open_question_without_number_becomes_interval():
+    s = finalize(
+        raw(series_id="nicosia_tmax", target_date=date(2026, 12, 10), question_type="threshold"),
+        CAT,
+        TODAY,
+        LAST,
+        "What will the high temperature in Nicosia be on 10 December?",
+    )
+    assert s.supported and s.question_type == "interval" and s.interval_level == 0.8
+
+
+def test_interval_questions_get_date_checks():
+    s = finalize(
+        raw(series_id="brent", target_date=date(2026, 11, 2), question_type="interval"),
+        CAT,
+        TODAY,
+        LAST,
+    )
+    assert not s.supported and "not in the future" in s.reason_if_unsupported
+
+
+def test_direction_operator_read_from_words():
+    s = finalize(
+        raw(series_id="sp500", target_date=date(2026, 12, 11), question_type="direction"),
+        CAT,
+        TODAY,
+        LAST,
+        "Will the S&P 500 close higher on December 11 than today?",
+    )
+    assert s.supported and s.operator == ">"
+
+
+def test_open_question_mislabelled_as_direction_becomes_interval():
+    s = finalize(
+        raw(series_id="nicosia_tmax", target_date=date(2026, 12, 10), question_type="direction"),
+        CAT,
+        TODAY,
+        LAST,
+        "What will the high temperature in Nicosia be on 10 December?",
+    )
+    assert s.supported and s.question_type == "interval"

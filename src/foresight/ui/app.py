@@ -50,6 +50,27 @@ def chart(series_id: str, target, threshold):
     st.altair_chart(alt.layer(*layers).properties(height=260), use_container_width=True)
 
 
+def most_likely_box(p) -> None:
+    """The model's single most likely outcome: the yes/no answer and the most likely value."""
+    from foresight.eval.events import central_interval
+
+    s = p.spec
+    q = np.array(list(p.forecast.quantiles.values()))
+    median = p.forecast.quantiles[0.5]
+    lo, hi = central_interval(q, 0.8)
+    value = f"**{median:.4g} {s.unit}** (80% range {lo:.4g} to {hi:.4g})"
+    if s.question_type == "interval":
+        st.info(f"**Model's most likely outcome:** {value}")
+        return
+    yes = p.p_final >= 0.5
+    answer = "Yes" if yes else "No"
+    conf = p.p_final if yes else 1 - p.p_final
+    st.info(
+        f"**Model's most likely outcome: {answer}** ({conf:.0%} likely)  \n"
+        f"Most likely value on {s.target_date}: {value}"
+    )
+
+
 st.title("🔭 Foresight")
 st.markdown(
     "Ask a yes/no or range question about a **future date (up to 30 days ahead)** and get a "
@@ -60,7 +81,8 @@ st.markdown(
     "Istanbul, London, New York, Tokyo\n"
     "- **Markets** - EUR/USD, GBP/USD, USD/JPY, USD/TRY, S&P 500, gold, Brent oil, bitcoin\n\n"
     "**Examples:** *Will it rain in London tomorrow?* · *Will EUR/USD be above 1.10 on 18 "
-    "December?* · *Give me an 80% range for Brent on 15 December.*"
+    "December?* · *What will the high temperature in Nicosia be on 10 December?*\n\n"
+    'Open questions ("what will X be?") get the most likely value and an 80% range.'
 )
 st.caption(
     "Chart: black = past values, blue = forecast with its likely range, orange = your date "
@@ -92,6 +114,7 @@ if st.button("Ask", type="primary"):
         else:
             st.metric("Probability", f"{p.p_final:.0%}")
         st.write(p.explanation)
+        most_likely_box(p)
         thr = s.threshold if s.question_type in ("threshold", "range") else None
         chart(s.series_id, s.target_date, thr)
 

@@ -34,6 +34,8 @@ Rules:
   * direction: higher/lower than today -> operator ">" (higher) or "<" (lower), threshold null.
   * interval: user asks for a range/interval with a confidence, e.g. "80% range" ->
     interval_level 0.8, operator null, threshold null.
+    Open questions asking for a value ("what will X be", "how hot will it be",
+    "what will the price of X be") are also interval with interval_level 0.8.
 - "rain"/"any precipitation" means precipitation > 0 mm. "freezing" means 0 degC.
   "hit"/"reach"/"at least" means >=. "exceed"/"above"/"over"/"more than" means >.
   "below"/"under"/"less than" means <. "at or below" means <=.
@@ -196,26 +198,34 @@ def finalize(
     op = raw.operator
     if qtype is None:
         return refuse("Could not tell what kind of question this is.")
+    words_dir = re.search(
+        r"\b(higher|lower|above|below|rise|fall|up|down|more|less)\b", question.lower()
+    )
+    no_comparison = raw.threshold is None or (qtype == "threshold" and op is None)
+    if qtype == "direction" and op is None and not words_dir:
+        no_comparison = True
+    if (
+        qtype in ("threshold", "range", "direction")
+        and no_comparison
+        and not (qtype == "direction" and words_dir)
+    ):
+        # A series and a date but no number to compare against ("what will X be on ...?"):
+        # answer it as an open question instead of refusing.
+        qtype = "interval"
+    level = None
     if qtype == "interval":
         level = raw.interval_level or 0.8
         if level > 1:
             level = level / 100
         if not 0 < level < 1:
             return refuse("Interval level must be between 0 and 100%.")
-        return QuestionSpec(
-            supported=True,
-            series_id=spec.series_id,
-            target_date=target,
-            question_type="interval",
-            unit=spec.unit,
-            interval_level=level,
-        )
-    if qtype == "direction":
+        op = thr = thr_hi = None
+    elif qtype == "direction":
         if op is None:  # small models often drop the operator; read it from the words
             ql = question.lower()
-            if re.search(r"(higher|above|rise|up|more)", ql):
+            if re.search(r"\b(higher|above|rise|up|more)\b", ql):
                 op = ">"
-            elif re.search(r"(lower|below|fall|down|less)", ql):
+            elif re.search(r"\b(lower|below|fall|down|less)\b", ql):
                 op = "<"
         if op not in (">", "<", ">=", "<="):
             return refuse("Direction questions need 'higher' or 'lower'.")
@@ -264,6 +274,7 @@ def finalize(
         threshold=thr,
         threshold_high=thr_hi,
         unit=spec.unit,
+        interval_level=level,
     )
 
 

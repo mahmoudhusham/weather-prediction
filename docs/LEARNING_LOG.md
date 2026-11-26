@@ -124,3 +124,18 @@ First live batch: 20 predictions logged 2026-11-26 15:25 UTC, targets 2026-11-27
 **Built:** FastAPI (`/ask`, `/predictions`, `/scoreboard`, `/health`, `/forecast/{id}`) and a
 Streamlit UI. Smoke-tested `/health`, `/scoreboard`, `/forecast` against a live server.
 Docker/compose files are drafted but not yet verified (deferred on request).
+
+## Update — open questions + "most likely outcome" (2026-11-26)
+
+**Built:** the GUI shows the model's most likely outcome (Yes/No with its probability, and the
+median value with an 80% range). Open questions ("what will X be on ...?") are accepted and
+answered as an 80% interval.
+
+**Decisions:** the LLM labels open questions inconsistently (seen: "threshold" with no number,
+"direction" with no operator), so code turns any question with no comparison word and no number
+into an open question. Also fixed: interval questions skipped the date checks, and the
+"higher/lower" word rule never matched (mangled regex).
+
+**Accuracy caveat:** the extra question type gives the 4B model one more way to mislabel a
+yes/no question. Last measured parser accuracy, before this change: 36/48 exact (75%) on the
+first 48 eval questions. Not re-measured yet: run `foresight parser-eval` (Colab is fastest).
