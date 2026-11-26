@@ -58,16 +58,19 @@ class LLMClient:
         """Chat with `format=<JSON schema>`, validate with Pydantic, retry on failure."""
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         last: Exception | None = None
-        for _ in range(retries + 1):
+        for attempt in range(retries + 1):
+            self.last_attempts = attempt + 1
             resp = self._client.chat(
                 model=self.model,
                 messages=messages,
                 format=schema.model_json_schema(),
-                options={"temperature": 0, "seed": 42},
+                # num_predict caps runaway generations (CPU decoding is ~6 tokens/s).
+                options={"temperature": 0, "seed": 42, "num_predict": 200},
                 think=False,
                 keep_alive="30m",  # avoid reloading the model between calls
             )
             content = resp["message"]["content"] if isinstance(resp, dict) else resp.message.content
+            self.last_raw = content
             try:
                 return schema.model_validate(json.loads(content))
             except (json.JSONDecodeError, ValidationError) as e:

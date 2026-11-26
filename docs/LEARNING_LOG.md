@@ -92,3 +92,35 @@ Brier / log loss / BSS vs climatology, reliability diagrams. Weather LightGBM BS
 **Examiner Q:** Why is markets BSS so high if the model doesn't beat naive?
 **A:** The reference is climatology (last year's level distribution), which is a weak reference for
 trending prices. The honest comparison is LightGBM vs naive, and naive wins.
+
+## Phase 5 — LLM layer (2026-11-26)
+
+**Built:** Ollama client (health check, JSON-schema structured output, Pydantic validation, 2
+retries), question parser with code-side validation, bounded adjuster, explainer, pasted/RSS
+context, and a 60-question labelled eval set. Model `qwen3.5:4b`, stated cutoff "2026-01".
+Partial eval (first 23 questions, before the last two code fixes): 16 exact. Full results:
+`reports/parser_eval.csv` once `foresight parser-eval` finishes.
+
+**Decisions:**
+- *Required enum fields:* with nullable `series_id` the 4B model answered `null` for valid questions;
+  making it a required enum of catalog ids fixed that.
+- *Code does units/dates checks:* F→C, inch→mm, "≥0 mm"→">0 mm", horizon, weekends.
+- *Keyword retrieval of ≤8 catalog rows:* CPU prompt processing dominated latency (~19 s for 1,430 tokens).
+
+**Examiner Q:** Can the LLM invent a probability?
+**A:** No. It picks a category; code maps it to ±0.4/±0.8 log-odds, only if it quotes the context verbatim.
+
+## Phase 6 — Live predictions (2026-11-26)
+
+**Built:** append-only SQLite ledger (triggers block UPDATE/DELETE), weekly auto batch (seeded by
+ISO week, written once), manual questions, resolver, HTML report, `foresight daily`, scheduling docs.
+First live batch: 20 predictions logged 2026-11-26 15:25 UTC, targets 2026-11-27 → 2026-12-03.
+
+**Examiner Q:** How do you prove predictions weren't edited after the fact?
+**A:** SQLite triggers abort any UPDATE/DELETE on `predictions`; outcomes go in a separate table.
+
+## Phase 7 — Serving (2026-11-26, functional part)
+
+**Built:** FastAPI (`/ask`, `/predictions`, `/scoreboard`, `/health`, `/forecast/{id}`) and a
+Streamlit UI. Smoke-tested `/health`, `/scoreboard`, `/forecast` against a live server.
+Docker/compose files are drafted but not yet verified (deferred on request).

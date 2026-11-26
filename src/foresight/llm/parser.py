@@ -175,7 +175,11 @@ def refuse(reason: str) -> QuestionSpec:
 
 
 def finalize(
-    raw: ParsedQuestion, catalog: Catalog, today: date, last_obs: dict[str, date]
+    raw: ParsedQuestion,
+    catalog: Catalog,
+    today: date,
+    last_obs: dict[str, date],
+    question: str = "",
 ) -> QuestionSpec:
     """Validate the LLM output and turn it into a QuestionSpec (or a polite refusal)."""
     if not raw.supported:
@@ -207,6 +211,12 @@ def finalize(
             interval_level=level,
         )
     if qtype == "direction":
+        if op is None:  # small models often drop the operator; read it from the words
+            ql = question.lower()
+            if re.search(r"(higher|above|rise|up|more)", ql):
+                op = ">"
+            elif re.search(r"(lower|below|fall|down|less)", ql):
+                op = "<"
         if op not in (">", "<", ">=", "<="):
             return refuse("Direction questions need 'higher' or 'lower'.")
         op = ">" if op in (">", ">=") else "<"
@@ -221,6 +231,8 @@ def finalize(
             thr, thr_hi = min(thr, thr_hi), max(thr, thr_hi)
         elif op is None or thr is None:
             return refuse("A threshold question needs a comparison and a number.")
+        if spec.unit == "mm" and op == ">=" and thr == 0:
+            op = ">"  # ">= 0 mm" is always true; the user means "any rain at all"
     if spec.calendar == "business" and target.weekday() >= 5:
         return refuse(
             f"{target} is a {target.strftime('%A')}: {spec.series_id} has no close on weekends. "
@@ -266,4 +278,4 @@ def parse_question(
     system = SYSTEM + "\n" + catalog_prompt(specs) + "\n\n" + calendar_prompt(today)
     ids = tuple(sp.series_id for sp in specs)
     raw = client.structured(system, f"Question: {question}", _schema_for(ids))
-    return finalize(raw, catalog, today, last_obs), raw
+    return finalize(raw, catalog, today, last_obs, question), raw

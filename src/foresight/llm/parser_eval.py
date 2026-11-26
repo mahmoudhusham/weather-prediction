@@ -75,9 +75,22 @@ def run_parser_eval(path: Path = Path("eval/parser_questions.jsonl"), echo=print
             row[f"gold_{f}"] = gold.get(f)
         fields_ok = [row[f"ok_{f}"] for f in FIELDS if row[f"ok_{f}"] is not None]
         row["exact"] = all(fields_ok)
+        row["attempts"] = getattr(client, "last_attempts", 1)
+        row["raw"] = getattr(client, "last_raw", "")
         rows.append(row)
         mark = "ok " if row["exact"] else "ERR"
-        echo(f"  {mark} {item['id']:>2} ({dt:4.1f}s) {item['question'][:70]}")
+        echo(
+            f"  {mark} {item['id']:>2} ({dt:4.1f}s, {row['attempts']} call) {item['question'][:60]}"
+        )
+        if not row["exact"]:
+            bad = [
+                f"{f}: {pred.get(f)!r} vs gold {gold.get(f)!r}"
+                for f in FIELDS
+                if row[f"ok_{f}"] is False
+            ]
+            echo(f"        {'; '.join(bad)} | {spec.reason_if_unsupported or ''}"[:220])
+        Path("reports").mkdir(exist_ok=True)
+        pd.DataFrame(rows).to_csv(Path("reports") / "parser_eval_partial.csv", index=False)
     df = pd.DataFrame(rows)
     acc = {f: float(df[f"ok_{f}"].dropna().astype(float).mean()) for f in FIELDS}
     sup = df[df["gold_supported"]]
@@ -98,3 +111,54 @@ def run_parser_eval(path: Path = Path("eval/parser_questions.jsonl"), echo=print
         **{f"acc_{f}": v for f, v in acc.items()},
     }
     return df, summary
+
+
+def rescore(
+    csv_path: Path = Path("reports/parser_eval.csv"),
+    path: Path = Path("eval/parser_questions.jsonl"),
+):
+    """Re-apply the *current* code-side validation to the saved raw LLM replies (no LLM calls).
+
+    Used to measure the effect of deterministic post-processing changes separately from the
+    LLM itself; the raw replies are the ones logged by `run_parser_eval`.
+    """
+    from foresight.llm.parser import finalize
+    from foresight.llm.schemas import ParsedQuestion
+
+    catalog = load_catalog()
+    last_obs = {
+        s.series_id: (LAST_MONTHLY if s.frequency == "M" else LAST_DAILY) for s in catalog.specs()
+    }
+    lines = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    items = {it["id"]: it["question"] for it in lines}
+    golds = {
+        json.loads(x)["id"]: json.loads(x)["gold"]
+        for x in path.read_text(encoding="utf-8").splitlines()
+        if x.strip()
+    }
+    old = pd.read_csv(csv_path)
+    out = []
+    for _, r in old.iterrows():
+        gold = golds[r["id"]]
+        spec = finalize(
+            ParsedQuestion.model_validate_json(r["raw"]),
+            catalog,
+            ASKED_ON,
+            last_obs,
+            items[r["id"]],
+        )
+        pred = spec.model_dump(mode="json")
+        oks = [
+            _eq(f, pred.get(f), gold.get(f))
+            for f in FIELDS
+            if f == "supported" or gold["supported"]
+        ]
+        out.append(
+            {
+                "id": r["id"],
+                "exact": all(oks),
+                "gold_supported": gold["supported"],
+                "pred_supported": pred["supported"],
+            }
+        )
+    return pd.DataFrame(out)
