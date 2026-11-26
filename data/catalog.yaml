@@ -1,0 +1,3 @@
+# Series catalog. Filled in Phase 1.
+# Each entry: series_id -> source, frequency, unit, timezone, description, aliases, source params.
+series: {}
