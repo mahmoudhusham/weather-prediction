@@ -16,7 +16,7 @@ from pydantic import create_model
 
 from foresight.data.catalog import Catalog, SeriesSpec
 from foresight.llm.client import LLMClient
-from foresight.llm.schemas import ParsedQuestion, QuestionSpec
+from foresight.llm.schemas import ParsedQuestion, QuestionSpec, QuestionType
 from foresight.models.common import MAX_HORIZON
 
 SYSTEM = """You convert forecasting questions into JSON. You never forecast anything yourself.
@@ -109,13 +109,20 @@ def calendar_prompt(today: date, days: int = 36) -> str:
     return "Calendar: " + ", ".join(rows)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=64)
 def _schema_for(ids: tuple[str, ...]) -> type[ParsedQuestion]:
-    """ParsedQuestion with series_id constrained to the catalog ids (enum in the JSON schema)."""
+    """ParsedQuestion with series_id constrained to the candidate ids (enum in the JSON schema).
+
+    series_id, target_date and question_type are *required* here: with nullable fields the
+    small model tends to emit null instead of choosing. Refusals are carried by
+    supported=false, in which case the other fields are ignored by `finalize`.
+    """
     return create_model(
         "ParsedQuestionCatalog",
         __base__=ParsedQuestion,
-        series_id=(Literal[ids] | None, None),  # type: ignore[valid-type]
+        series_id=(Literal[ids], ...),  # type: ignore[valid-type]
+        target_date=(date, ...),
+        question_type=(QuestionType, ...),
     )
 
 

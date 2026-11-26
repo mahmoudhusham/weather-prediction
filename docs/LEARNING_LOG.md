@@ -56,3 +56,39 @@ naive 1.92; markets naive MASE 5.19 vs climatology 35.7.
 **Examiner Q:** Why is weather naive MASE above 1 even at 1–3 days?
 **A:** MASE's scale is the average *1-day* change; the bucket also holds 2- and 3-day horizons, where
 errors are larger. Climatology wins because temperature reverts to the seasonal norm quickly.
+
+## Phase 3 — Trained model (2026-11-26)
+
+**Built:** a global LightGBM quantile model (11 quantiles, horizon as a feature) per group, CQR
+conformal calibration, a Chronos-2 zero-shot benchmark, the look-ahead test, and an MLflow
+registry with a `champion` alias per group. Test origins 2024-01-01 → 2026-11-25, scaled CRPS:
+weather LightGBM 0.996 vs climatology 1.043 vs naive 1.498 (run `768a6fd5…`); markets naive 3.797
+beats LightGBM 3.944 (run `6946cf17…`). Champions: weather = LightGBM, markets = naive.
+
+**Decisions:**
+- *Horizon as a feature (direct strategy):* one fit per quantile serves 1–30 days, and horizons
+  share data. Recursive forecasting would compound errors through the quantiles.
+- *Targets = change since origin ÷ local volatility:* lets °C, mm and prices share one model.
+- *Chronos-2 is a benchmark, not a champion:* it is slightly better (CRPS 0.946 vs 0.949 on the
+  same rows) but needs torch at serving time; I report it rather than hide it.
+
+**Examiner Q:** How do you know there is no look-ahead?
+**A:** All history is read via `asof(t)`. `test_leakage.py` overwrites every value after t with noise
+and asserts features and forecasts are bit-identical; a control test shows changes *before* t do move it.
+
+## Phase 4 — Event layer (2026-11-26)
+
+**Built:** quantiles → CDF → P(event) (linear inside, heavier exponential tails, point masses,
+clipped to [0.01, 0.99]), 302,592 auto-generated weather and 74,464 markets historical questions,
+Brier / log loss / BSS vs climatology, reliability diagrams. Weather LightGBM BSS +0.036 (run
+`f934e30b…`); markets naive BSS +0.679, LightGBM +0.669 (run `3bc3001e…`).
+
+**Decisions:**
+- *Snap precipitation below 0.1 mm to 0:* the first run showed weather BSS −0.25 although CRPS was
+  better. Cause: tiny 0.03 mm quantiles made P(rain > 0) ≈ 1 on dry days. The data's resolution
+  is 0.1 mm, so the fix is principled; it flipped BSS to +0.036.
+- *Conservative tails + clipping:* a forecast is never allowed to claim certainty.
+
+**Examiner Q:** Why is markets BSS so high if the model doesn't beat naive?
+**A:** The reference is climatology (last year's level distribution), which is a weak reference for
+trending prices. The honest comparison is LightGBM vs naive, and naive wins.

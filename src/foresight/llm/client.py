@@ -65,6 +65,7 @@ class LLMClient:
                 format=schema.model_json_schema(),
                 options={"temperature": 0, "seed": 42},
                 think=False,
+                keep_alive="30m",  # avoid reloading the model between calls
             )
             content = resp["message"]["content"] if isinstance(resp, dict) else resp.message.content
             try:
