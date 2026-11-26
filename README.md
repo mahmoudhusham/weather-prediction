@@ -45,10 +45,8 @@ cp .env.example .env             # add FRED_API_KEY (free) for the macro series
 uv run streamlit run src/foresight/ui/app.py      # opens http://localhost:8501
 ```
 
-Pages: Overview (pipeline diagram, champions), Ask (full LLM pipeline), Quick forecast (same
-model, no LLM, instant), Forecast explorer (fan charts), Model results (backtest tables from
-MLflow), Calibration (event scores, reliability), Live track record (ledger, resolve/batch
-buttons), Data (quality report). Start the Ollama app first for the Ask page.
+One page: type a question, get the probability, a one-line explanation and a forecast chart.
+Start the Ollama app first (the local LLM reads the question; ~30-90 s per question on CPU).
 
 ## One command per step
 
