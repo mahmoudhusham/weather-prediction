@@ -20,6 +20,9 @@ htmlcov/
 data/raw/
 data/processed/
 mlruns/
+mlflow.db
+data/champions/
+data/ledger.sqlite
 mlartifacts/
 *.sqlite
 *.db
@@ -33,3 +36,4 @@ Thumbs.db
 
 # Local Claude settings
 .claude/settings.local.json
+data/llm_cutoffs.json

@@ -82,9 +82,17 @@ def inverse(z: np.ndarray, spec: SeriesSpec) -> np.ndarray:
     return np.exp(z) if uses_log(spec) else z
 
 
+TRACE_MM = 0.1  # Open-Meteo precipitation resolution
+
+
 def clip_to_bounds(y: np.ndarray, spec: SeriesSpec) -> np.ndarray:
+    """Clip to physical bounds. Precipitation below the 0.1 mm measurement resolution is 0:
+    this keeps the 'dry day' point mass, so P(rain > 0) is not inflated by 0.03 mm quantiles."""
     lo, hi = spec.bounds
-    return np.clip(y, lo, hi)
+    out = np.clip(y, lo, hi)
+    if spec.unit == "mm":
+        out = np.where(out < TRACE_MM, 0.0, out)
+    return out
 
 
 def sort_quantiles(q: np.ndarray) -> np.ndarray:

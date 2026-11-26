@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     mlflow_tracking_uri: str = "sqlite:///mlflow.db"
     foresight_data_dir: Path = Path("data")
     random_seed: int = 42
+    # Optional RSS headlines as LLM context (off by default; pasted text always works).
+    rss_enabled: bool = False
+    rss_feeds: str = "https://feeds.bbci.co.uk/news/business/rss.xml"
 
     @property
     def catalog_path(self) -> Path:

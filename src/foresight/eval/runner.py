@@ -40,36 +40,48 @@ def run_backtest(
     origin_step: int,
     echo=print,
     print_table=None,
+    from_run: str | None = None,
 ) -> tuple[str, pd.DataFrame]:
+    """Run models (or, with `from_run`, reuse another run's logged prediction table)."""
     from foresight import tracking
 
-    catalog = load_catalog()
-    data = load_series_data(catalog, domain)
-    if not data:
-        raise SystemExit("No ingested series found. Run `foresight ingest` first.")
-    tasks = build_test_tasks(data, test_start, step_override=origin_step)
-    echo(f"{len(data)} series, {len(tasks)} forecast tasks from {test_start}.")
+    mf = tracking.mlflow()
+    if from_run:
+        src = mf.get_run(from_run)
+        params = dict(src.data.params)
+        path = mf.artifacts.download_artifacts(
+            run_id=from_run, artifact_path="tables/predictions.parquet"
+        )
+        preds = pd.read_parquet(path)
+        models = params["models"].split(",")
+        echo(f"Re-summarising {len(preds)} prediction rows from run {from_run}.")
+    else:
+        catalog = load_catalog()
+        data = load_series_data(catalog, domain)
+        if not data:
+            raise SystemExit("No ingested series found. Run `foresight ingest` first.")
+        tasks = build_test_tasks(data, test_start, step_override=origin_step)
+        echo(f"{len(data)} series, {len(tasks)} forecast tasks from {test_start}.")
+        params = {
+            "models": ",".join(models),
+            "domain": domain or "all",
+            "test_start": str(test_start),
+            "origin_step_days": origin_step,
+            "horizons_daily": ",".join(map(str, HORIZONS["D"])),
+            "horizons_monthly": ",".join(map(str, HORIZONS["M"])),
+            "n_series": len(data),
+            "n_tasks": len(tasks),
+            "data_last_dates": ";".join(
+                f"{sid}={sd.last_unit()}" for sid, sd in sorted(data.items())
+            ),
+        }
 
     run_name = f"backtest-{'-'.join(models)}" + (f"-{domain}" if domain else "")
     with tracking.start_run(EXPERIMENT, run_name) as run:
-        mf = tracking.mlflow()
-        mf.log_params(
-            {
-                "models": ",".join(models),
-                "domain": domain or "all",
-                "test_start": str(test_start),
-                "origin_step_days": origin_step,
-                "horizons_daily": ",".join(map(str, HORIZONS["D"])),
-                "horizons_monthly": ",".join(map(str, HORIZONS["M"])),
-                "n_series": len(data),
-                "n_tasks": len(tasks),
-                "data_last_dates": ";".join(
-                    f"{sid}={sd.last_unit()}" for sid, sd in sorted(data.items())
-                ),
-            }
-        )
-        preds = run_models(models, data, tasks, log=echo)
-        preds = row_metrics(preds)
+        mf.log_params({**params, **({"predictions_from_run": from_run} if from_run else {})})
+        if not from_run:
+            preds = run_models(models, data, tasks, log=echo)
+            preds = row_metrics(preds)
         by_bucket = summarize(preds, ["domain", "model", "bucket"])
         overall = summarize(preds, ["domain", "model"])
         tracking.log_table(preds, "predictions")
@@ -79,6 +91,16 @@ def run_backtest(
         tracking.log_metrics_table(
             by_bucket, ["domain", "model", "bucket"], ["MASE", "CRPS_s", "cover80", "width80_s"]
         )
+        common = None
+        if "chronos2" in models:
+            # Chronos runs on a subsample of origins: compare every model on those rows only.
+            keys = preds.loc[preds["model"] == "chronos2", ["series_id", "origin_u", "h"]]
+            sub = preds.merge(keys, on=["series_id", "origin_u", "h"])
+            common = summarize(sub, ["domain", "model"])
+            tracking.log_table(common, "summary_common_subset")
+            tracking.log_metrics_table(
+                common.assign(subset="common"), ["subset", "domain", "model"], ["CRPS_s", "MASE"]
+            )
         run_id = run.info.run_id
 
     if print_table:
@@ -87,8 +109,9 @@ def run_backtest(
     out = Path("reports") / "backtest.md"
     out.parent.mkdir(exist_ok=True)
     out.write_text(
-        f"# Backtest results\n\nMLflow run: `{run_id}`  \nTest origins from {test_start}, "
-        f"every {origin_step} days (daily series) / every month (monthly).\n"
+        f"# Backtest results\n\nMLflow run: `{run_id}`  \n"
+        f"Test origins from {params['test_start']}, "
+        f"every {params['origin_step_days']} days (daily series) / every month (monthly).\n"
         "Errors are scaled by each series' mean absolute 1-step change (MASE scale).\n\n"
         "## Overall\n\n" + to_md(fmt(overall[["domain", "model", *SHOW]])) + "\n\n"
         "## By horizon bucket\n\n"
@@ -96,5 +119,14 @@ def run_backtest(
         + "\n",
         encoding="utf-8",
     )
+    if common is not None:
+        if print_table:
+            print_table(fmt(common[["domain", "model", *SHOW]]), "Common subset incl. Chronos-2")
+        with out.open("a", encoding="utf-8") as fh:
+            fh.write(
+                "\n## Common subset (origins where Chronos-2 was run)\n\n"
+                + to_md(fmt(common[["domain", "model", *SHOW]]))
+                + "\n"
+            )
     echo(f"MLflow run {run_id}; saved {out}")
     return run_id, preds
