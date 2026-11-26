@@ -1,2 +1,8 @@
-# Hand-written forecasting questions for `foresight predict-batch` (Phase 6).
-questions: []
+# Hand-written questions for `foresight predict-batch`. Each is parsed by the local LLM,
+# forecast, and logged once (re-runs skip questions already in the ledger).
+# Optional `context`: pasted text given to the bounded LLM adjuster (treated as published
+# just before the question is logged).
+questions:
+  - question: "Will the high temperature in Nicosia be above 20 °C on 10 December 2026?"
+  - question: "Will London's minimum temperature drop below 3 °C on 5 December 2026?"
+  - question: "Will EUR/USD close above its latest value on 11 December 2026?"
