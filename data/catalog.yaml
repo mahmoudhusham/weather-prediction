@@ -1,3 +1,732 @@
-# Series catalog. Filled in Phase 1.
-# Each entry: series_id -> source, frequency, unit, timezone, description, aliases, source params.
-series: {}
+# Series catalog: the single source of truth for what Foresight can forecast.
+# Daily weather values are for the city's LOCAL calendar day (timezone field).
+# Market values are daily closes, dated in the exchange's timezone (BTC: UTC day).
+# Monthly macro series are dated at the first day of the reference month and use the
+# FIRST-RELEASE value from ALFRED (first_release: true) to avoid revision look-ahead.
+series:
+  nicosia_tmax:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Nicosia
+    description: Nicosia daily maximum 2 m air temperature (local calendar day)
+    aliases:
+    - Nicosia max temp
+    - Nicosia high temperature
+    - Nicosia high
+    - Nicosia maximum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 35.1856
+      longitude: 33.3823
+      variable: temperature_2m_max
+  nicosia_tmin:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Nicosia
+    description: Nicosia daily minimum 2 m air temperature (local calendar day)
+    aliases:
+    - Nicosia min temp
+    - Nicosia low temperature
+    - Nicosia low
+    - Nicosia minimum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 35.1856
+      longitude: 33.3823
+      variable: temperature_2m_min
+  nicosia_precip:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: mm
+    timezone: Asia/Nicosia
+    description: Nicosia daily total precipitation (local calendar day)
+    aliases:
+    - Nicosia rain
+    - Nicosia rainfall
+    - Nicosia precipitation
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 500
+    params:
+      latitude: 35.1856
+      longitude: 33.3823
+      variable: precipitation_sum
+  riyadh_tmax:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Riyadh
+    description: Riyadh daily maximum 2 m air temperature (local calendar day)
+    aliases:
+    - Riyadh max temp
+    - Riyadh high temperature
+    - Riyadh high
+    - Riyadh maximum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 24.7136
+      longitude: 46.6753
+      variable: temperature_2m_max
+  riyadh_tmin:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Riyadh
+    description: Riyadh daily minimum 2 m air temperature (local calendar day)
+    aliases:
+    - Riyadh min temp
+    - Riyadh low temperature
+    - Riyadh low
+    - Riyadh minimum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 24.7136
+      longitude: 46.6753
+      variable: temperature_2m_min
+  riyadh_precip:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: mm
+    timezone: Asia/Riyadh
+    description: Riyadh daily total precipitation (local calendar day)
+    aliases:
+    - Riyadh rain
+    - Riyadh rainfall
+    - Riyadh precipitation
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 500
+    params:
+      latitude: 24.7136
+      longitude: 46.6753
+      variable: precipitation_sum
+  dubai_tmax:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Dubai
+    description: Dubai daily maximum 2 m air temperature (local calendar day)
+    aliases:
+    - Dubai max temp
+    - Dubai high temperature
+    - Dubai high
+    - Dubai maximum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 25.2048
+      longitude: 55.2708
+      variable: temperature_2m_max
+  dubai_tmin:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Dubai
+    description: Dubai daily minimum 2 m air temperature (local calendar day)
+    aliases:
+    - Dubai min temp
+    - Dubai low temperature
+    - Dubai low
+    - Dubai minimum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 25.2048
+      longitude: 55.2708
+      variable: temperature_2m_min
+  dubai_precip:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: mm
+    timezone: Asia/Dubai
+    description: Dubai daily total precipitation (local calendar day)
+    aliases:
+    - Dubai rain
+    - Dubai rainfall
+    - Dubai precipitation
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 500
+    params:
+      latitude: 25.2048
+      longitude: 55.2708
+      variable: precipitation_sum
+  abudhabi_tmax:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Dubai
+    description: Abu Dhabi daily maximum 2 m air temperature (local calendar day)
+    aliases:
+    - Abu Dhabi max temp
+    - Abu Dhabi high temperature
+    - Abu Dhabi high
+    - Abu Dhabi maximum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 24.4539
+      longitude: 54.3773
+      variable: temperature_2m_max
+  abudhabi_tmin:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Dubai
+    description: Abu Dhabi daily minimum 2 m air temperature (local calendar day)
+    aliases:
+    - Abu Dhabi min temp
+    - Abu Dhabi low temperature
+    - Abu Dhabi low
+    - Abu Dhabi minimum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 24.4539
+      longitude: 54.3773
+      variable: temperature_2m_min
+  abudhabi_precip:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: mm
+    timezone: Asia/Dubai
+    description: Abu Dhabi daily total precipitation (local calendar day)
+    aliases:
+    - Abu Dhabi rain
+    - Abu Dhabi rainfall
+    - Abu Dhabi precipitation
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 500
+    params:
+      latitude: 24.4539
+      longitude: 54.3773
+      variable: precipitation_sum
+  istanbul_tmax:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Europe/Istanbul
+    description: Istanbul daily maximum 2 m air temperature (local calendar day)
+    aliases:
+    - Istanbul max temp
+    - Istanbul high temperature
+    - Istanbul high
+    - Istanbul maximum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 41.0082
+      longitude: 28.9784
+      variable: temperature_2m_max
+  istanbul_tmin:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Europe/Istanbul
+    description: Istanbul daily minimum 2 m air temperature (local calendar day)
+    aliases:
+    - Istanbul min temp
+    - Istanbul low temperature
+    - Istanbul low
+    - Istanbul minimum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 41.0082
+      longitude: 28.9784
+      variable: temperature_2m_min
+  istanbul_precip:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: mm
+    timezone: Europe/Istanbul
+    description: Istanbul daily total precipitation (local calendar day)
+    aliases:
+    - Istanbul rain
+    - Istanbul rainfall
+    - Istanbul precipitation
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 500
+    params:
+      latitude: 41.0082
+      longitude: 28.9784
+      variable: precipitation_sum
+  london_tmax:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Europe/London
+    description: London daily maximum 2 m air temperature (local calendar day)
+    aliases:
+    - London max temp
+    - London high temperature
+    - London high
+    - London maximum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 51.5074
+      longitude: -0.1278
+      variable: temperature_2m_max
+  london_tmin:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Europe/London
+    description: London daily minimum 2 m air temperature (local calendar day)
+    aliases:
+    - London min temp
+    - London low temperature
+    - London low
+    - London minimum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 51.5074
+      longitude: -0.1278
+      variable: temperature_2m_min
+  london_precip:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: mm
+    timezone: Europe/London
+    description: London daily total precipitation (local calendar day)
+    aliases:
+    - London rain
+    - London rainfall
+    - London precipitation
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 500
+    params:
+      latitude: 51.5074
+      longitude: -0.1278
+      variable: precipitation_sum
+  newyork_tmax:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: America/New_York
+    description: New York daily maximum 2 m air temperature (local calendar day)
+    aliases:
+    - New York max temp
+    - New York high temperature
+    - New York high
+    - New York maximum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 40.7128
+      longitude: -74.006
+      variable: temperature_2m_max
+  newyork_tmin:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: America/New_York
+    description: New York daily minimum 2 m air temperature (local calendar day)
+    aliases:
+    - New York min temp
+    - New York low temperature
+    - New York low
+    - New York minimum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 40.7128
+      longitude: -74.006
+      variable: temperature_2m_min
+  newyork_precip:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: mm
+    timezone: America/New_York
+    description: New York daily total precipitation (local calendar day)
+    aliases:
+    - New York rain
+    - New York rainfall
+    - New York precipitation
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 500
+    params:
+      latitude: 40.7128
+      longitude: -74.006
+      variable: precipitation_sum
+  tokyo_tmax:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Tokyo
+    description: Tokyo daily maximum 2 m air temperature (local calendar day)
+    aliases:
+    - Tokyo max temp
+    - Tokyo high temperature
+    - Tokyo high
+    - Tokyo maximum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 35.6762
+      longitude: 139.6503
+      variable: temperature_2m_max
+  tokyo_tmin:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: degC
+    timezone: Asia/Tokyo
+    description: Tokyo daily minimum 2 m air temperature (local calendar day)
+    aliases:
+    - Tokyo min temp
+    - Tokyo low temperature
+    - Tokyo low
+    - Tokyo minimum temperature
+    start: '2010-01-01'
+    bounds:
+    - -60
+    - 60
+    params:
+      latitude: 35.6762
+      longitude: 139.6503
+      variable: temperature_2m_min
+  tokyo_precip:
+    domain: weather
+    source: openmeteo
+    frequency: D
+    calendar: daily
+    unit: mm
+    timezone: Asia/Tokyo
+    description: Tokyo daily total precipitation (local calendar day)
+    aliases:
+    - Tokyo rain
+    - Tokyo rainfall
+    - Tokyo precipitation
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 500
+    params:
+      latitude: 35.6762
+      longitude: 139.6503
+      variable: precipitation_sum
+  eurusd:
+    domain: markets
+    source: yfinance
+    frequency: D
+    calendar: business
+    unit: USD per EUR
+    timezone: Europe/London
+    description: EUR/USD exchange rate, daily close
+    aliases:
+    - EUR/USD
+    - euro dollar
+    - EURUSD
+    - euro
+    start: '2010-01-01'
+    bounds:
+    - 0.5
+    - 2.5
+    params:
+      ticker: EURUSD=X
+  gbpusd:
+    domain: markets
+    source: yfinance
+    frequency: D
+    calendar: business
+    unit: USD per GBP
+    timezone: Europe/London
+    description: GBP/USD exchange rate, daily close
+    aliases:
+    - GBP/USD
+    - cable
+    - GBPUSD
+    - pound
+    start: '2010-01-01'
+    bounds:
+    - 0.5
+    - 3.0
+    params:
+      ticker: GBPUSD=X
+  usdjpy:
+    domain: markets
+    source: yfinance
+    frequency: D
+    calendar: business
+    unit: JPY per USD
+    timezone: Europe/London
+    description: USD/JPY exchange rate, daily close
+    aliases:
+    - USD/JPY
+    - dollar yen
+    - USDJPY
+    - yen
+    start: '2010-01-01'
+    bounds:
+    - 50
+    - 400
+    params:
+      ticker: JPY=X
+  usdtry:
+    domain: markets
+    source: yfinance
+    frequency: D
+    calendar: business
+    unit: TRY per USD
+    timezone: Europe/London
+    description: USD/TRY exchange rate, daily close
+    aliases:
+    - USD/TRY
+    - dollar lira
+    - USDTRY
+    - Turkish lira
+    start: '2010-01-01'
+    bounds:
+    - 0.5
+    - 500
+    params:
+      ticker: TRY=X
+  sp500:
+    domain: markets
+    source: yfinance
+    frequency: D
+    calendar: business
+    unit: index points
+    timezone: America/New_York
+    description: S&P 500 index, daily close
+    aliases:
+    - S&P 500
+    - SP500
+    - S&P
+    - SPX
+    start: '2010-01-01'
+    bounds:
+    - 100
+    - 100000
+    params:
+      ticker: ^GSPC
+  gold:
+    domain: markets
+    source: yfinance
+    frequency: D
+    calendar: business
+    unit: USD per troy ounce
+    timezone: America/New_York
+    description: Gold front-month futures (COMEX), daily settle/close
+    aliases:
+    - gold
+    - gold price
+    - XAU
+    start: '2010-01-01'
+    bounds:
+    - 100
+    - 20000
+    params:
+      ticker: GC=F
+  brent:
+    domain: markets
+    source: yfinance
+    frequency: D
+    calendar: business
+    unit: USD per barrel
+    timezone: America/New_York
+    description: Brent crude front-month futures (ICE), daily close
+    aliases:
+    - Brent
+    - Brent crude
+    - oil price
+    - crude oil
+    start: '2010-01-01'
+    bounds:
+    - 5
+    - 500
+    params:
+      ticker: BZ=F
+  btcusd:
+    domain: markets
+    source: yfinance
+    frequency: D
+    calendar: daily
+    unit: USD
+    timezone: UTC
+    description: Bitcoin price in USD, daily close (UTC day)
+    aliases:
+    - bitcoin
+    - BTC
+    - BTC/USD
+    start: '2014-09-17'
+    bounds:
+    - 1
+    - 10000000
+    params:
+      ticker: BTC-USD
+  us10y:
+    domain: macro
+    source: fred
+    frequency: D
+    calendar: business
+    unit: percent
+    timezone: America/New_York
+    description: US 10-year Treasury constant-maturity yield
+    aliases:
+    - US 10-year yield
+    - 10Y Treasury
+    - ten-year yield
+    - 10-year Treasury yield
+    start: '2010-01-01'
+    bounds:
+    - -5
+    - 25
+    params:
+      fred_id: DGS10
+      first_release: false
+  fedfunds:
+    domain: macro
+    source: fred
+    frequency: D
+    calendar: daily
+    unit: percent
+    timezone: America/New_York
+    description: Effective federal funds rate
+    aliases:
+    - fed funds
+    - federal funds rate
+    - Fed rate
+    - EFFR
+    start: '2010-01-01'
+    bounds:
+    - -5
+    - 25
+    params:
+      fred_id: DFF
+      first_release: false
+  us_cpi:
+    domain: macro
+    source: fred
+    frequency: M
+    calendar: monthly
+    unit: index
+    timezone: America/New_York
+    description: US CPI-U all items, seasonally adjusted index (1982-84=100), first
+      release
+    aliases:
+    - US CPI
+    - CPI
+    - consumer price index
+    - inflation index
+    start: '2010-01-01'
+    bounds:
+    - 50
+    - 1000
+    params:
+      fred_id: CPIAUCSL
+      first_release: true
+  us_unrate:
+    domain: macro
+    source: fred
+    frequency: M
+    calendar: monthly
+    unit: percent
+    timezone: America/New_York
+    description: US unemployment rate, seasonally adjusted, first release
+    aliases:
+    - US unemployment
+    - unemployment rate
+    - jobless rate
+    start: '2010-01-01'
+    bounds:
+    - 0
+    - 40
+    params:
+      fred_id: UNRATE
+      first_release: true

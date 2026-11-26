@@ -5,11 +5,15 @@ description = "Time-series model + local LLM that forecasts real-world events (e
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "httpx>=0.28.1",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
     "python-dotenv>=1.0",
     "pyyaml>=6.0",
     "typer>=0.12",
+    "yfinance>=1.8.0",
 ]
 
 [project.scripts]
@@ -41,3 +45,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.ruff.lint.flake8-bugbear]
+# Typer declares CLI options as call defaults; that is the intended pattern.
+extend-immutable-calls = ["typer.Option", "typer.Argument"]

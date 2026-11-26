@@ -18,3 +18,22 @@ and a GitHub Actions workflow that lints and tests on every push.
 **Examiner Q:** Why `uv` and a lockfile instead of `pip install -r requirements.txt`?
 **A:** `uv.lock` pins every transitive dependency, and CI runs `uv sync --locked`, so CI, Docker and
 my laptop install identical versions. That is part of making runs reproducible.
+
+## Phase 1 — Data (2026-11-26)
+
+**Built:** a `DataSource` interface with Open-Meteo, FRED/ALFRED and yfinance adapters, a
+36-series `catalog.yaml`, `foresight ingest` (incremental + idempotent, one Parquet file per series)
+with schema validation, and a data quality report (`foresight quality`, `reports/data_quality.md`).
+First run: 32/36 series ingested (2010-01-01 → 2026-11-25); the 4 FRED series need `FRED_API_KEY`.
+
+**Decisions:**
+- *Never store a partial day:* the weather archive and Yahoo both serve today's still-changing value,
+  so each adapter stops at the last *complete* local day. Otherwise the model trains on half-days.
+- *Overlap re-fetch (7 days; 10 for weather):* each run re-downloads a short window and upserts, so
+  preliminary weather values get replaced by final reanalysis. Re-running changes nothing (tested).
+- *First-release macro data (ALFRED `output_type=4`):* the model only sees CPI/unemployment as they
+  were first published, not revised values that were unknown at the time.
+
+**Examiner Q:** Precipitation shows 700–1900 "outliers". Is the data broken?
+**A:** No. The check flags day-to-day changes > 6 robust SDs. Rain is mostly 0 with sudden spikes,
+so every rainy day looks extreme. It's a flag for inspection, not a filter; values are bounds-checked.

@@ -15,7 +15,7 @@ above 20 °C on 10 December?") and get a calibrated probability.
 | Phase | What | Status |
 |---|---|---|
 | 0 | Scaffold: uv project, CLI skeleton, lint, tests, CI | done |
-| 1 | Data ingestion (Open-Meteo, FRED, yfinance) | not started |
+| 1 | Data ingestion (Open-Meteo, FRED, yfinance) | done |
 | 2 | Backtest harness + baselines | not started |
 | 3 | LightGBM quantile model, conformal calibration, Chronos-2 benchmark | not started |
 | 4 | Event layer (quantiles → probabilities, Brier, reliability) | not started |
@@ -33,6 +33,16 @@ uv sync                      # create .venv and install dependencies
 cp .env.example .env         # then fill in FRED_API_KEY
 uv run foresight --help
 ```
+
+## Data
+
+```bash
+uv run foresight ingest              # all series (incremental, safe to re-run)
+uv run foresight ingest -d weather   # one domain
+uv run foresight quality             # data quality report -> reports/data_quality.md
+```
+
+Series are defined in [data/catalog.yaml](data/catalog.yaml) and stored as Parquet in `data/raw/`.
 
 ## Development
 
