@@ -15,6 +15,20 @@ above 20 °C on 10 December?") and get a calibrated probability.
 Architecture: [docs/architecture.md](docs/architecture.md). Design decisions:
 [docs/DECISIONS.md](docs/DECISIONS.md). Phase-by-phase notes: [docs/LEARNING_LOG.md](docs/LEARNING_LOG.md).
 
+## Pictures
+
+**Ask a question, get a probability and a chart**
+
+![Foresight answering a question about the temperature in Nicosia](docs/pictures/ask.png)
+
+**A 30-day forecast with its likely range**
+
+![Forecast fan chart for Nicosia daily high temperature](docs/pictures/fan_nicosia.png)
+
+**Are the probabilities honest? Predicted chance against what really happened (weather, backtest)**
+
+![Reliability diagram for weather questions](docs/pictures/reliability.png)
+
 ## Status
 
 | Phase | What | Status |

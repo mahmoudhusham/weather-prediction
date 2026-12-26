@@ -1,0 +1,52 @@
+# docker compose up --build
+#   API     http://localhost:8000/docs
+#   UI      http://localhost:8501
+#   MLflow  http://localhost:5000
+# Ollama runs on the host and is reached via host.docker.internal.
+# Prerequisites on the host: `uv run foresight ingest` and `uv run foresight train`
+# (the containers read ./data: Parquet series, the ledger and the exported champion bundles).
+
+services:
+  api:
+    build: .
+    image: foresight:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+      FORESIGHT_DATA_DIR: /app/data
+      MLFLOW_TRACKING_URI: sqlite:////app/mlflow-data/mlflow.db
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  ui:
+    image: foresight:latest
+    depends_on:
+      - api
+    command: ["streamlit", "run", "src/foresight/ui/app.py", "--server.address=0.0.0.0",
+              "--server.port=8501", "--server.headless=true"]
+    ports:
+      - "8501:8501"
+    environment:
+      FORESIGHT_API_URL: http://api:8000
+
+  mlflow:
+    image: foresight:latest
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000",
+              "--backend-store-uri", "sqlite:////mlflow-data/mlflow.db",
+              "--artifacts-destination", "/mlflow-data/mlartifacts"]
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./:/mlflow-data
